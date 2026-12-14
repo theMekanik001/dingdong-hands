@@ -1,0 +1,22 @@
+# Copyright (c) 2025 Seeed Technology Co., Ltd.
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: xiao_nrf54lm20a/nrf54lm20a/cpuapp
+name: XIAO nRF54LM20A
+vendor: seeed
+arch: arm
+toolchain:
+  - zephyr
+sysbuild: true
+ram: 512
+flash: 2036
+supported:
+  - gpio
+  - i2c
+  - spi
+  - watchdog
+  - xiao_gpio
+  - xiao_i2c
+  - xiao_spi
+  - xiao_serial
+  - xiao_adc

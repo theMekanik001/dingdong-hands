@@ -82,6 +82,26 @@ The Legion's Bluetooth is OFF, on purpose. Its Bluetooth stack still holds a sta
 
 [soaꓘKontrolled TS]
 
+## v3.2 requirements (Rob's spec, Dec 13, 2026)
+
+Touch gestures, not just clicks. The command wire takes gesture orders and the board speaks them as HID:
+
+- tap, double-tap, long-press (right-click), drag
+- scroll, vertical and horizontal
+- two-finger scroll, two-finger tap (right-click)
+- pinch zoom (fallback where a host will not listen: Ctrl + wheel)
+- swipes (fallback: the matching key combinations)
+
+Transport: a relative mouse report (buttons, wheel, pan) plus a HID digitizer touchpad report for the gesture surface.
+
+One firmware, five hosts, no drivers. BLE HID over GATT (HOGP) is the whole contract — nothing in the report map may depend on a vendor driver or a host-side app:
+
+- Mac — keyboard, pointer, scroll native
+- Windows — the same, and the digitizer report is where the gesture richness lives (Precision Touchpad descriptors)
+- Linux — BlueZ and libinput: keyboard, pointer, scroll, gestures per desktop
+- iOS — keyboard and pointer, tap and scroll basics
+- Android — keyboard and pointer native
+
 ## Reference devices (Rob's exemplars, Dec 13, 2026)
 
 The finished hand follows the shape of the commercial multi-device keyboard + touchpad boards: HOU Ultra Mini Keyboard with Touchpad, ProtoArc XK01 TP Foldable, K821 Wireless Keyboard with Trackpad, CZUR K5S, and the Clevetura 1 (touchpad built into the keys). One device, both report types, switchable hosts. On most of them the pad reports to the host as a relative mouse — the same road v3.2 takes. The one difference that matters: every one of those waits for human fingers. This one takes its touches down a wire.

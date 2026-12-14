@@ -1,4 +1,4 @@
-# DingDong Hand
+# DingDong Hands
 
 Ding Dong's hand — a Seeed Studio XIAO nRF54LM20A running Zephyr / nRF Connect SDK firmware as a Bluetooth LE HID keyboard, paired to a MacBook Air. The board takes power and commands over USB; it types back over Bluetooth. No software and no permissions are needed on the Mac side — to the Mac it is simply a keyboard.
 
@@ -6,7 +6,7 @@ By theMekanik & Ding Dong.
 
 ## Status — December 13, 2026
 
-PAIRED AND CONNECTED. Board 2 runs firmware v3.1 and sits in the MacBook Air's device list as "DingDong Hand" (Keyboard, HID BLE, address F4:5E:C4:A1:0C:55, signal around -46 dBm). Next step: the input test — what the hand can send — then the look / move / click loop with the PIXY camera as eyes.
+PAIRED AND CONNECTED. Board 2 runs firmware v3.1 (it still advertises the singular "DingDong Hand" — the plural name lands with v3.2, together with the mouse half) and sits in the MacBook Air's device list as "DingDong Hand" (Keyboard, HID BLE, address F4:5E:C4:A1:0C:55, signal around -46 dBm). Next step: v3.2 — add the mouse report and the USB serial command channel (the current build sends keys only from its physical buttons; there is no wire for commands yet, and no mouse report in the HID map), then the look / move / click loop with the PIXY camera as eyes.
 
 ## Hardware
 

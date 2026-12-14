@@ -92,7 +92,19 @@ Touch gestures, not just clicks. The command wire takes gesture orders and the b
 - pinch zoom (fallback where a host will not listen: Ctrl + wheel)
 - swipes (fallback: the matching key combinations)
 
-Transport: a relative mouse report (buttons, wheel, pan) plus a HID digitizer touchpad report for the gesture surface.
+Transport: a relative mouse report plus a HID digitizer touchpad report for the gesture surface.
+
+The mouse is a full five-button mouse, gaming layout (Rob's spec):
+
+- Button 1 — left click
+- Button 2 — right click (the Aim button: hold to aim, in any app that binds it so)
+- Button 3 — wheel click (middle)
+- Buttons 4 and 5 — the thumb buttons (back / forward by host default; the ReLoad slot, in any app that binds them so)
+- Wheel — scroll, with the click above
+- Pan — horizontal scroll
+- Pinch to zoom rides the digitizer report
+
+What a button DOES (aim, reload, anything else) is the host app's binding; the hand's job is to carry all five buttons, the wheel, and the pinch, every time, on every host. The command wire names them plainly: LEFT, RIGHT, MIDDLE, THUMB1, THUMB2, WHEEL, PAN, PINCH.
 
 One firmware, five hosts, no drivers. BLE HID over GATT (HOGP) is the whole contract — nothing in the report map may depend on a vendor driver or a host-side app:
 

@@ -6,7 +6,7 @@ By theMekanik & Ding Dong.
 
 ## Status — December 13, 2026
 
-PAIRED AND CONNECTED. Board 2 runs firmware v3.1 (it still advertises the singular "DingDong Hand" — the plural name lands with v3.2, together with the mouse half) and sits in the MacBook Air's device list as "DingDong Hand" (Keyboard, HID BLE, address F4:5E:C4:A1:0C:55, signal around -46 dBm). Next step: v3.2 — add the mouse report and the USB serial command channel (the current build sends keys only from its physical buttons; there is no wire for commands yet, and no mouse report in the HID map), then the look / move / click loop with the PIXY camera as eyes.
+PAIRED AND CONNECTED. Board 2 runs firmware v3.1 (it still advertises the singular "DingDong Hand" — the plural name lands with v3.2, together with the mouse half) and sits in the MacBook Air's device list as "DingDong Hand" (Keyboard, HID BLE, address F4:5E:C4:A1:0C:55, signal around -46 dBm). Next step: v3.2 — a composite HID (keyboard report + mouse report in one report map, one device that types and points) plus the USB serial command channel (the current build sends keys only from its physical buttons; there is no wire for commands yet, and no mouse report in the HID map), with multi-host bonds so the one hand can serve more than one machine. Then the look / move / click loop with the PIXY camera as eyes.
 
 ## Hardware
 
@@ -81,3 +81,7 @@ The Legion's Bluetooth is OFF, on purpose. Its Bluetooth stack still holds a sta
 - When a pairing dies, read the peripheral's own log. The passkey failure was never a mystery once the wire was captured: the board was waiting for a button the design never gave it.
 
 [soaꓘKontrolled TS]
+
+## Reference devices (Rob's exemplars, Dec 13, 2026)
+
+The finished hand follows the shape of the commercial multi-device keyboard + touchpad boards: HOU Ultra Mini Keyboard with Touchpad, ProtoArc XK01 TP Foldable, K821 Wireless Keyboard with Trackpad, CZUR K5S, and the Clevetura 1 (touchpad built into the keys). One device, both report types, switchable hosts. On most of them the pad reports to the host as a relative mouse — the same road v3.2 takes. The one difference that matters: every one of those waits for human fingers. This one takes its touches down a wire.
